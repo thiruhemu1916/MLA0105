@@ -1,0 +1,15 @@
+
+def search_agent():
+    rooms = ["Unknown", "Dirty", "Clean"]
+
+    for room in rooms:
+        print("Observing room:", room)
+
+        if room == "Dirty":
+            print("Action: Clean the room")
+        elif room == "Clean":
+            print("Action: Move to next room")
+        else:
+            print("Action: Observe the room again")
+
+search_agent()
