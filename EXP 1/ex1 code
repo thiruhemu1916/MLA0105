@@ -1,0 +1,13 @@
+
+temperature = int(input("Enter temperature: "))
+light = input("Is the room dark? (yes/no): ")
+
+if temperature > 30:
+    print("Fan ON")
+else:
+    print("Fan OFF")
+
+if light == "yes":
+    print("Light ON")
+else:
+    print("Light OFF")
