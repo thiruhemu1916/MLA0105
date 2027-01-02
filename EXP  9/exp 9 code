@@ -1,0 +1,39 @@
+
+import heapq
+
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D'],
+    'C': ['D'],
+    'D': []
+}
+
+heuristic = {
+    'A': 5,
+    'B': 3,
+    'C': 1,
+    'D': 0
+}
+
+def greedy(start, goal):
+    queue = [(heuristic[start], start)]
+    visited = set()
+
+    while queue:
+        h, node = heapq.heappop(queue)
+
+        if node == goal:
+            print("Goal reached:", node)
+            return
+
+        if node not in visited:
+            visited.add(node)
+            print("Visiting:", node)
+
+            for neighbour in graph[node]:
+                heapq.heappush(
+                    queue, (heuristic[neighbour], neighbour)
+                )
+
+greedy('A', 'D')
+
